@@ -1,0 +1,28 @@
+[project]
+name = "redactknife"
+version = "0.1.0"
+description = "Local-first PII scrubber & AI-safe anonymizer for text, logs, CSV, and Excel"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "nicegui>=3.0.0",
+    "pywebview>=5.3",
+    "polars>=1.15.0",
+    "fastexcel>=0.12.0",
+    "xlsxwriter>=3.2.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+demo = ["marimo>=0.10.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+redactknife = "redactknife.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redactknife"]
